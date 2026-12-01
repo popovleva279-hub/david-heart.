@@ -1,12 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сердце Давида</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
 <style>
   /* Layout: one full-screen canvas; a 3D particle heart with the name inside, drag to rotate. */
   :root {
     --bg: #050205;
     --ui: #d9a6c2;
-    --font-name: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+    --font-name: "Arial Black", "Helvetica Neue", Arial, Roboto, sans-serif;
     color-scheme: dark;
   }
   html, body { height: 100%; }
@@ -56,7 +59,8 @@
   button:hover { border-color: rgba(217, 166, 194, 0.8); }
   button:focus-visible { outline: 2px solid var(--ui); outline-offset: 3px; }
 </style>
-
+</head>
+<body>
 <canvas id="stage" aria-label="Сердце из розовых частиц и имя Давид Черный, которое можно вращать"></canvas>
 <div class="hint" id="hint">Потяните, чтобы вращать</div>
 <button id="replay" type="button">Заново</button>
@@ -256,9 +260,8 @@
   });
   document.getElementById("replay").addEventListener("click", start);
 
-  var ready = (document.fonts && document.fonts.load)
-    ? document.fonts.load("700 80px Montserrat", NAME).catch(function () {})
-    : Promise.resolve();
-  ready.then(start);
+  start();
 })();
 </script>
+</body>
+</html>
